@@ -1,0 +1,25 @@
+name: hello-agent
+service:
+  image: europe-west2-docker.pkg.dev/dojo-akka-platform-prod/docker/hello-greet:0.0.15
+  env:
+    - name: GEMINI_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: gemini-key
+          key: value
+    - name: GATEWAY_API_KEY
+      valueFrom:
+        secretKeyRef:
+          name: gateway-key
+          key: value
+    - name: GATEWAY_URL
+      valueFrom:
+        secretKeyRef:
+          name: gateway-url
+          key: value
+  resources:
+    runtime:
+      mode: embedded
+  telemetry:
+    tracing:
+      enabled: true

@@ -9,5 +9,6 @@
      when the application runs. 
  -->
 <included>
-    <logger name="com.example" level="INFO"/>
+    <logger name="kalix.runtime.agent.AkkaLangChain4jHttpClient" level="TRACE"/>
+    <logger name="kalix.proxy.RequestResponseLogger" level="DEBUG"/>
 </included>
